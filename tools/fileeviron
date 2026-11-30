@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Vladimir Lazov
+# SPDX-License-Identifier: Apache-2.0
+# FileEviron - public CLI launcher.
+#
+# This is a thin, renameable wrapper. Rename this file and the CLI's
+# displayed program name follows automatically (fileeviron_cli.py reads
+# FILEEVIRON_PROG_NAME in preference to sys.argv[0], which would otherwise
+# just be this wrapper's internal script path) - the underlying
+# fileeviron_cli.py filename never needs to change or be referenced by users.
+#
+# Does NOT touch, replace, or resemble the observation daemon binary in any
+# way - this only ever launches the read-only Python CLI below it.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROG_NAME="$(basename "$0")"
+
+exec env FILEEVIRON_PROG_NAME="$PROG_NAME" python3 "$DIR/fileeviron_cli.py" "$@"

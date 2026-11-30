@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Vladimir Lazov
+# SPDX-License-Identifier: Apache-2.0
+/vmlinux.h
+/vmlinux.h.tmp
+/fileeviron.bpf.o
+/fileeviron.skel.h
+/fileeviron.skel.h.tmp
+/fileeviron
